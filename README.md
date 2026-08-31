@@ -1,2 +1,2 @@
-# codomax internship
-web developer internship
+# task 2
+

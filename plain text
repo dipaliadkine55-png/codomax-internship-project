@@ -1,0 +1,13 @@
+blog-backend/
+├── config/
+│   └── db.js
+├── middleware/
+│   └── auth.js
+├── models/
+│   ├── User.js
+│   └── Blog.js
+├── routes/
+│   ├── authRoutes.js
+│   └── blogRoutes.js
+├── .env
+└── server.js
