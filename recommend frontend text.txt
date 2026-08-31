@@ -1,0 +1,20 @@
+┌─────────────────────────────────────────┐
+│              My Blog                    │
+│                                         │
+│  🔍 Search blogs...    Category: All ▼  │
+│                                         │
+├─────────────────────────────────────────┤
+│  Learning React                         │
+│  Technology · John · Aug 29, 2026       │
+│                                         │
+│  React is a JavaScript library...       │
+│                                         │
+│  [Read More] [Edit] [Delete]             │
+├─────────────────────────────────────────┤
+│  My Travel Experience                   │
+│  Travel · Sarah · Aug 28, 2026          │
+│                                         │
+│  My journey to...                       │
+│                                         │
+│  [Read More] [Edit] [Delete]             │
+└─────────────────────────────────────────┘

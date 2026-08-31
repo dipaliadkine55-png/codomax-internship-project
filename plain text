@@ -1,13 +1,11 @@
-blog-backend/
-├── config/
-│   └── db.js
-├── middleware/
-│   └── auth.js
-├── models/
-│   ├── User.js
-│   └── Blog.js
-├── routes/
-│   ├── authRoutes.js
-│   └── blogRoutes.js
-├── .env
-└── server.js
+User A
+  │
+  ├── Blog A ✅ Can edit/delete
+  │
+  └── Blog B ❌ Cannot edit/delete
+
+User B
+  │
+  ├── Blog A ❌ Cannot edit/delete
+  │
+  └── Blog B ✅ Can edit/delete
