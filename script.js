@@ -1,0 +1,1 @@
+blog.author.toString() !== req.user.id

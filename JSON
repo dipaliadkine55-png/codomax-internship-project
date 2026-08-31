@@ -1,0 +1,10 @@
+Edit Blog ]  [ Delete Blog ]Edit Blog
+   ↓
+Save Changes
+   ↓
+PUT /api/blogs/:id
+   ↓
+MongoDB
+   ↓
+Updated Blog
+}

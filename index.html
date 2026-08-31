@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Blog App</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Header & Navigation */
+    header { background: var(--card-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .nav-links { display: flex; gap: 1rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; cursor: pointer; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+    /* Layout Container */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Cards & Grids */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .card-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; flex: 1; }
+    .card-meta { font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    /* Forms */
+    .form-container { max-width: 450px; margin: 2rem auto; background: var(--card-bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border); }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* Buttons & Actions */
+    .btn { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-danger { background: #ef4444; }
+    .btn-danger:hover { background: #dc2626; }
+    .actions { display: flex; gap: 0.5rem; }
+
+    /* Dashboard Table */
+    .table-container { overflow-x: auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 1rem; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; }
+
+    /* Footer */
+    footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">DevBlog</div>
+      <ul class="nav-links">
+        <li><a onclick="navigate('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="navigate('dashboard')" id="nav-dashboard">Dashboard</a></li>
+        <li><a onclick="navigate('create')" id="nav-create">Create Post</a></li>
+        <li><a onclick="navigate('login')" id="nav-login">Login</a></li>
+        <li><a onclick="navigate('register')" id="nav-register">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <h2>Latest Blog Posts</h2>
+      <div id="blog-grid" class="grid"></div>
+    </section>
+
+    <section id="login" class="page">
+      <div class="form-container">
+        <h2>Login</h2>
+        <form onsubmit="handleAuth(event, 'home')">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required placeholder="user@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="register" class="page">
+      <div class="form-container">
+        <h2>Register</h2>
+        <form onsubmit="handleAuth(event, 'login')">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required placeholder="user@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="page">
+      <h2>Your Dashboard</h2>
+      <div class="table-container" style="margin-top: 1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="create" class="page">
+      <div class="form-container" style="max-width: 600px;">
+        <h2>Create New Post</h2>
+        <form onsubmit="handleCreatePost(event)">
+          <div class="form-group">
+            <label>Post Title</label>
+            <input type="text" id="post-title" required placeholder="Enter post title">
+          </div>
+          <div class="form-group">
+            <label>Content</label>
+            <textarea id="post-content" required placeholder="Write your post content here..."></textarea>
+          </div>
+          <button type="submit" class="btn">Publish Post</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DevBlog. Built with semantic HTML, CSS Grid, and vanilla JS.</p>
+  </footer>
+
+  <script>
+    // Initial State & Mock Data
+    let posts = JSON.parse(localStorage.getItem('blog_posts')) || [
+      { id: 1, title: 'Getting Started with Modern CSS', content: 'Learn Flexbox and CSS Grid layouts with simple examples.', date: '2026-08-20', author: 'Alex' },
+      { id: 2, title: 'Why Vanilla JavaScript Matters', content: 'Understanding standard DOM APIs helps build robust applications without heavy dependencies.', date: '2026-08-25', author: 'Sam' }
+    ];
+
+    function savePosts() {
+      localStorage.setItem('blog_posts', JSON.stringify(posts));
+    }
+
+    // Navigation Router
+    function navigate(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+      
+      document.getElementById(pageId).classList.add('active');
+      const activeNav = document.getElementById(`nav-${pageId}`);
+      if (activeNav) activeNav.classList.add('active');
+
+      if (pageId === 'home') renderHome();
+      if (pageId === 'dashboard') renderDashboard();
+    }
+
+    // Render Home Feed
+    function renderHome() {
+      const grid = document.getElementById('blog-grid');
+      grid.innerHTML = posts.map(post => `
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">${escapeHtml(post.title)}</h3>
+            <p class="card-text">${escapeHtml(post.content)}</p>
+            <div class="card-meta">
+              <span>By ${escapeHtml(post.author)}</span>
+              <time>${post.date}</time>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Dashboard Table
+    function renderDashboard() {
+      const list = document.getElementById('dashboard-list');
+      list.innerHTML = posts.map(post => `
+        <tr>
+          <td><strong>${escapeHtml(post.title)}</strong></td>
+          <td>${post.date}</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-danger" onclick="deletePost(${post.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Post Creation Handler
+    function handleCreatePost(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('post-title');
+      const contentInput = document.getElementById('post-content');
+
+      const newPost = {
+        id: Date.now(),
+        title: titleInput.value,
+        content: contentInput.value,
+        date: new Date().toISOString().split('T')[0],
+        author: 'Current User'
+      };
+
+      posts.unshift(newPost);
+      savePosts();
+      
+      titleInput.value = '';
+      contentInput.value = '';
+      
+      navigate('home');
+    }
+
+    // Delete Post Handler
+    function deletePost(id) {
+      posts = posts.filter(post => post.id !== id);
+      savePosts();
+      renderDashboard();
+    }
+
+    // Authentication Form Handler Placeholder
+    function handleAuth(event, targetPage) {
+      event.preventDefault();
+      navigate(targetPage);
+    }
+
+    // XSS Prevention Utility
+    function escapeHtml(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    // Initialize View
+    savePosts();
+    renderHome();
+  </script>
+</body>
+</html>
+
