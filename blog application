@@ -1,0 +1,12 @@
+                 BLOG APPLICATION
+                       │
+                       ▼
+                 MongoDB Database
+                       │
+          ┌────────────┼────────────┐
+          ▼            ▼            ▼
+        CREATE        READ        UPDATE
+          │            │            │
+          └────────────┼────────────┘
+                       ▼
+                     DELETE

@@ -1,0 +1,69 @@
+<!-- Responsive Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="brand-logo">DevBlog</a>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active">Home</a></li>
+      <li><a href="#" class="nav-link">Dashboard</a></li>
+      <li><a href="#" class="nav-link">Create Post</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<main class="main-container">
+
+  <!-- 1. Blog Grid (Home) -->
+  <div class="blog-grid">
+    <article class="card">
+      <img src="https://via.placeholder.com/400x200" alt="Cover" class="card-img">
+      <div class="card-body">
+        <h2 class="card-title">Responsive Design in 2026</h2>
+        <p class="card-excerpt">Learn how modern CSS techniques remove the need for complex media queries.</p>
+        <div class="card-meta">
+          <span>By Alex</span>
+          <time>Aug 28, 2026</time>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 2. Form Layout (Create Post / Auth) -->
+  <div class="form-card">
+    <h2 class="form-title">Create New Post</h2>
+    <form>
+      <div class="form-group">
+        <label class="form-label">Post Title</label>
+        <input type="text" class="form-control" placeholder="Enter title">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Content</label>
+        <textarea class="form-control" placeholder="Write content..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Publish</button>
+    </form>
+  </div>
+
+  <!-- 3. Responsive Table (Dashboard) -->
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Modern CSS Layouts</td>
+          <td>Aug 28, 2026</td>
+          <td>
+            <button class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>

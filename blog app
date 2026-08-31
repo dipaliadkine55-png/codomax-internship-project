@@ -1,0 +1,35 @@
+blog-app/
+│
+├── backend/
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Blog.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── blogController.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── blogRoutes.js
+│   │
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   │
+│   ├── server.js
+│   ├── .env
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── CreateBlog.jsx
+│   │   │   └── BlogDetails.jsx
+│   │   └── ...
+│   └── package.json
+│
+├── .gitignore
+└── README.md
