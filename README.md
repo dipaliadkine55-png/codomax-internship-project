@@ -1,2 +1,2 @@
-# codomax-internship-project
-codomax internship
+# codomax internship
+web developer internship
